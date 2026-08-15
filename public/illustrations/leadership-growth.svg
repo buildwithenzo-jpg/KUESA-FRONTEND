@@ -1,0 +1,24 @@
+<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="320" height="240" rx="24" fill="#E8F5E9"/>
+
+  <rect x="70" y="60" width="180" height="120" rx="12" fill="#FFFFFF"/>
+
+  <!-- grid baseline -->
+  <line x1="90" y1="160" x2="230" y2="160" stroke="#E8F5E9" stroke-width="2"/>
+
+  <!-- growth path -->
+  <polyline points="90,150 125,130 150,140 185,95 210,100 230,75"
+    fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- dots -->
+  <circle cx="90" cy="150" r="4" fill="#2E7D32"/>
+  <circle cx="150" cy="140" r="4" fill="#2E7D32"/>
+  <circle cx="185" cy="95" r="4" fill="#2E7D32"/>
+  <circle cx="230" cy="75" r="5" fill="#2E7D32"/>
+
+  <!-- flag at peak -->
+  <g transform="translate(224,50)">
+    <line x1="6" y1="0" x2="6" y2="30" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M6 2 L26 8 L6 16 Z" fill="#2E7D32"/>
+  </g>
+</svg>

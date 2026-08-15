@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #101713;
+
+  /* KUESA exact design-system palette */
+  --kuesa-green: #178a3b;        /* primary */
+  --kuesa-green-dark: #003d24;   /* deep institutional green */
+  --kuesa-green-secondary: #2fa84f;
+  --kuesa-green-accent: #7bcf45; /* bright accent, used sparingly */
+  --kuesa-green-light: #f1f8f2;  /* very light green */
+  --kuesa-green-pale: #e5f3e7;   /* pale green badges/hover */
+  --kuesa-white: #ffffff;
+  --kuesa-text: #101713;
+  --kuesa-text-secondary: #66736b;
+  --kuesa-text-muted: #8a958f;
+  --kuesa-border: #dde8df;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-kuesa-green: var(--kuesa-green);
+  --color-kuesa-green-dark: var(--kuesa-green-dark);
+  --color-kuesa-green-secondary: var(--kuesa-green-secondary);
+  --color-kuesa-green-accent: var(--kuesa-green-accent);
+  --color-kuesa-green-light: var(--kuesa-green-light);
+  --color-kuesa-green-pale: var(--kuesa-green-pale);
+  --color-kuesa-white: var(--kuesa-white);
+  --color-kuesa-text: var(--kuesa-text);
+  --color-kuesa-text-secondary: var(--kuesa-text-secondary);
+  --color-kuesa-text-muted: var(--kuesa-text-muted);
+  --color-kuesa-border: var(--kuesa-border);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* ===== Card system ===== */
+.kuesa-card {
+  background: #ffffff;
+  border: 1px solid var(--kuesa-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 61, 36, 0.06);
+  transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kuesa-card:hover {
+  box-shadow: 0 14px 35px rgba(0, 61, 36, 0.12);
+  transform: translateY(-4px);
+}
+
+/* ===== Glassmorphism (subtle, selective use) ===== */
+.kuesa-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* ===== Scroll reveal ===== */
+.kuesa-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kuesa-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Cinematic hero image zoom ===== */
+@keyframes kuesa-hero-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+.kuesa-hero-image {
+  animation: kuesa-hero-zoom 26s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kuesa-hero-image {
+    animation: none;
+  }
+  .kuesa-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== KUESA animated logo ===== */
+
+.kuesa-logo {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  transition: transform 0.35s ease;
+}
+
+.kuesa-logo:hover {
+  transform: scale(1.03);
+}
+
+.kuesa-logo__img {
+  animation: kuesa-glow-nav 6s ease-in-out infinite;
+}
+
+.kuesa-logo--hero .kuesa-logo__img {
+  animation: kuesa-glow-hero 4s ease-in-out infinite;
+}
+
+.kuesa-logo:hover .kuesa-logo__img {
+  animation-duration: 1.4s;
+}
+
+.kuesa-logo__sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-140%);
+  animation: kuesa-sweep 5s ease-in-out infinite;
+}
+
+.kuesa-logo--hero .kuesa-logo__sweep {
+  animation-duration: 4.2s;
+}
+
+.kuesa-logo:hover .kuesa-logo__sweep {
+  animation-duration: 1.4s;
+}
+
+@keyframes kuesa-glow-nav {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0px rgba(123, 207, 69, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(123, 207, 69, 0.25));
+  }
+}
+
+@keyframes kuesa-glow-hero {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(123, 207, 69, 0.4)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgba(123, 207, 69, 0.7)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+  }
+}
+
+@keyframes kuesa-sweep {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  22% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(140%);
+    opacity: 0;
+  }
+}
+
+@keyframes kuesa-ring-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(123, 207, 69, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(123, 207, 69, 0);
+  }
+}
+.kuesa-logo-ring {
+  animation: kuesa-ring-pulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kuesa-logo__img {
+    animation: none !important;
+  }
+  .kuesa-logo__sweep {
+    display: none !important;
+  }
+  .kuesa-logo:hover {
+    transform: none;
+  }
+  .kuesa-logo-ring {
+    animation: none;
+  }
+}

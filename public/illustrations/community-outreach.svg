@@ -1,0 +1,26 @@
+<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="320" height="240" rx="24" fill="#E8F5E9"/>
+
+  <circle cx="160" cy="120" r="66" fill="#FFFFFF"/>
+
+  <!-- figure top -->
+  <g transform="translate(140,50)">
+    <circle cx="20" cy="14" r="12" fill="#2E7D32"/>
+    <path d="M2 46 Q20 26 38 46 L38 52 L2 52 Z" fill="#2E7D32"/>
+  </g>
+
+  <!-- figure left -->
+  <g transform="translate(90,120)">
+    <circle cx="18" cy="12" r="11" fill="#4CAF50"/>
+    <path d="M2 42 Q18 24 34 42 L34 48 L2 48 Z" fill="#4CAF50"/>
+  </g>
+
+  <!-- figure right -->
+  <g transform="translate(190,120)">
+    <circle cx="18" cy="12" r="11" fill="#4CAF50"/>
+    <path d="M2 42 Q18 24 34 42 L34 48 L2 48 Z" fill="#4CAF50"/>
+  </g>
+
+  <!-- connecting dashed circle -->
+  <circle cx="160" cy="120" r="48" fill="none" stroke="#C0DD97" stroke-width="3" stroke-dasharray="6 8"/>
+</svg>
